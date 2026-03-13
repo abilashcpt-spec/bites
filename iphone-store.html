@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iStore — Premium iPhone Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray-50: #f5f5f7;
+    --gray-100: #e8e8ed;
+    --gray-200: #d2d2d7;
+    --gray-400: #86868b;
+    --gray-600: #515154;
+    --gray-800: #1d1d1f;
+    --blue: #0071e3;
+    --blue-hover: #0077ed;
+    --blue-light: #e8f0fe;
+    --gold: #f5a623;
+    --red: #ff3b30;
+    --green: #34c759;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --nav-height: 64px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 8px 32px rgba(0,0,0,0.12);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--gray-800);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    height: var(--nav-height);
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    transition: background 0.3s;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--black);
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-logo span { color: var(--blue); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--gray-600);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    color: var(--gray-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+  }
+
+  .nav-btn:hover { background: var(--gray-50); color: var(--black); }
+
+  .cart-badge {
+    position: absolute;
+    top: 4px; right: 4px;
+    background: var(--blue);
+    color: white;
+    font-size: 9px;
+    font-weight: 600;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .nav-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+    border-radius: 24px;
+    padding: 7px 14px;
+    width: 200px;
+    transition: width 0.3s, border-color 0.2s;
+  }
+
+  .nav-search:focus-within { width: 260px; border-color: var(--blue); }
+
+  .nav-search input {
+    border: none;
+    background: none;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--gray-800);
+    width: 100%;
+  }
+
+  .nav-search input::placeholder { color: var(--gray-400); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--nav-height);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 50%, #1a1a3e 0%, #000 70%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%; right: 15%;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,113,227,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    max-width: 1200px;
+    width: 90%;
+    padding: 80px 0;
+  }
+
+  .hero-text { animation: fadeInLeft 0.8s ease both; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,113,227,0.15);
+    border: 1px solid rgba(0,113,227,0.3);
+    color: #64b5f6;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #64b5f6;
+    animation: pulse 2s infinite;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+  }
+
+  .hero-title .accent { color: var(--blue); }
+
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 420px;
+  }
+
+  .hero-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+
+  .hero-price-from {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .hero-price-amount {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .hero-price-period {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 980px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-ghost {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 14px 28px;
+    border-radius: 980px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .btn-ghost:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); }
+
+  .hero-image-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: fadeInRight 0.8s 0.2s ease both;
+  }
+
+  .hero-phone {
+    width: 280px;
+    filter: drop-shadow(0 40px 80px rgba(0,113,227,0.3));
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0,113,227,0.15);
+    animation: expandRing 4s ease-out infinite;
+  }
+
+  .hero-ring:nth-child(2) { width: 360px; height: 360px; animation-delay: 0s; }
+  .hero-ring:nth-child(3) { width: 460px; height: 460px; animation-delay: 1s; }
+  .hero-ring:nth-child(4) { width: 560px; height: 560px; animation-delay: 2s; }
+
+  .hero-specs {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hero-specs-left { left: -20px; top: 30%; }
+  .hero-specs-right { right: -20px; top: 50%; }
+
+  .spec-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    white-space: nowrap;
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 100px 5%; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    color: var(--gray-800);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--gray-400);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    background: var(--gray-800);
+    padding: 20px 0;
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.35);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .marquee-item::after {
+    content: '·';
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── PRODUCTS ── */
+  .products { background: var(--gray-50); }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--gray-100);
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .product-card-badge {
+    position: absolute;
+    top: 16px; left: 16px;
+    z-index: 2;
+    background: var(--blue);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .product-card-badge.new { background: var(--green); }
+  .product-card-badge.sale { background: var(--red); }
+
+  .product-card-image {
+    background: var(--gray-50);
+    padding: 40px 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card-image img {
+    width: 140px;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+  }
+
+  .product-card:hover .product-card-image img { transform: scale(1.05) translateY(-4px); }
+
+  .product-card-body { padding: 20px 20px 24px; }
+
+  .product-card-model {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 6px;
+  }
+
+  .product-card-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gray-800);
+    letter-spacing: -0.3px;
+    margin-bottom: 8px;
+  }
+
+  .product-card-desc {
+    font-size: 13px;
+    color: var(--gray-400);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .stars { display: flex; gap: 2px; }
+
+  .star {
+    width: 13px; height: 13px;
+    color: var(--gold);
+  }
+
+  .rating-count { font-size: 12px; color: var(--gray-400); }
+
+  .storage-options {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .storage-chip {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--gray-200);
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .storage-chip:hover,
+  .storage-chip.active {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-light);
+  }
+
+  .product-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price { font-family: var(--font-display); }
+
+  .product-price-amount {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gray-800);
+  }
+
+  .product-price-old {
+    font-size: 13px;
+    color: var(--gray-400);
+    text-decoration: line-through;
+    margin-left: 4px;
+  }
+
+  .btn-cart {
+    background: var(--blue);
+    color: white;
+    border: none;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+    flex-shrink: 0;
+  }
+
+  .btn-cart:hover { background: var(--blue-hover); transform: scale(1.08); }
+
+  .btn-cart:active { transform: scale(0.95); }
+
+  /* ── DEALS ── */
+  .deals { background: var(--black); }
+
+  .deals .section-title,
+  .deals .section-eyebrow { color: var(--white); }
+
+  .deals .section-sub { color: rgba(255,255,255,0.4); }
+
+  .deals-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .deal-card {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .deal-card-main {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+    padding: 48px 40px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .deal-card-sm {
+    background: var(--gray-800);
+    padding: 32px 28px;
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background 0.2s;
+  }
+
+  .deal-card-sm:hover { background: #2a2a2e; }
+
+  .deal-card-sm:first-of-type { background: linear-gradient(135deg, #0a2342 0%, #063d7c 100%); }
+
+  .deal-discount {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .deal-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .deal-title-sm {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+  }
+
+  .deal-desc { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  .deal-timer {
+    display: flex;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .timer-unit { text-align: center; }
+
+  .timer-number {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    min-width: 64px;
+    line-height: 1;
+  }
+
+  .timer-label {
+    display: block;
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+  }
+
+  .deal-link {
+    color: #64b5f6;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.2s;
+  }
+
+  .deal-link:hover { gap: 8px; }
+
+  .deal-sm-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .review-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    transition: box-shadow 0.3s;
+  }
+
+  .review-card:hover { box-shadow: var(--shadow-md); }
+
+  .review-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .reviewer-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--gray-800);
+  }
+
+  .reviewer-date { font-size: 12px; color: var(--gray-400); }
+
+  .review-text {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .review-product {
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 500;
+  }
+
+  .review-verified {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--green);
+    margin-top: 8px;
+  }
+
+  /* ── BENEFITS ── */
+  .benefits { background: var(--gray-50); }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .benefit-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid var(--gray-100);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .benefit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+  .benefit-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: var(--blue-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--blue);
+  }
+
+  .benefit-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 8px;
+  }
+
+  .benefit-desc { font-size: 13px; color: var(--gray-400); line-height: 1.6; }
+
+  /* ── NEWSLETTER ── */
+  .newsletter { background: var(--blue); }
+
+  .newsletter-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .newsletter .section-eyebrow { color: rgba(255,255,255,0.6); }
+  .newsletter .section-title { color: white; }
+  .newsletter .section-sub { color: rgba(255,255,255,0.65); }
+
+  .newsletter-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 40px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 980px;
+    padding: 6px 6px 6px 20px;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: white;
+  }
+
+  .newsletter-input::placeholder { color: rgba(255,255,255,0.5); }
+
+  .newsletter-btn {
+    background: white;
+    color: var(--blue);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 980px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s;
+    white-space: nowrap;
+  }
+
+  .newsletter-btn:hover { transform: scale(1.02); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-100);
+    padding: 60px 5% 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 48px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--gray-400);
+    line-height: 1.7;
+    margin: 16px 0 24px;
+    max-width: 280px;
+  }
+
+  .social-links { display: flex; gap: 10px; }
+
+  .social-link {
+    width: 36px; height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-600);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+
+  .social-link:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+
+  .footer-col h4 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 20px;
+    letter-spacing: -0.2px;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--gray-400);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--blue); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p { font-size: 12px; color: var(--gray-400); }
+
+  .footer-bottom-links { display: flex; gap: 20px; }
+
+  .footer-bottom-links a {
+    font-size: 12px;
+    color: var(--gray-400);
+    text-decoration: none;
+  }
+
+  .footer-bottom-links a:hover { color: var(--blue); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--white);
+    padding: 60px 5%;
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .stats-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--gray-800);
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-number span { color: var(--blue); }
+
+  .stat-label { font-size: 13px; color: var(--gray-400); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--gray-800);
+    color: white;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+  }
+
+  @keyframes expandRing {
+    0% { opacity: 0.6; transform: scale(0.8); }
+    100% { opacity: 0; transform: scale(1.2); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+    .hero-text { animation: fadeUp 0.8s ease both; }
+    .hero-sub { max-width: 100%; }
+    .hero-actions { justify-content: center; }
+    .hero-price { justify-content: center; }
+    .hero-image-wrap { animation: fadeUp 0.8s 0.2s ease both; }
+    .hero-specs { display: none; }
+    .hero-phone { width: 200px; }
+    .deals-grid { grid-template-columns: 1fr; }
+    .deal-sm-columns { display: grid; grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 64px 4%; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .deal-sm-columns { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .newsletter-form { flex-direction: column; padding: 12px; border-radius: var(--radius-lg); }
+    .newsletter-btn { border-radius: var(--radius-md); }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .nav-search { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">i<span>Store</span></a>
+
+  <ul class="nav-links">
+    <li><a href="#products">iPhones</a></li>
+    <li><a href="#deals">Deals</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#benefits">Support</a></li>
+  </ul>
+
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div class="nav-search">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#86868b;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search iPhones…">
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="showToast('Wishlist coming soon!')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <button class="nav-btn" onclick="showToast('Account coming soon!')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="nav-btn" id="cartBtn" onclick="showToast('Cart is empty!')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        New · iPhone 15 Pro
+      </div>
+      <h1 class="hero-title">
+        The Ultimate<br>
+        <span class="accent">iPhone</span><br>
+        Experience.
+      </h1>
+      <p class="hero-sub">
+        Titanium design. A17 Pro chip. 48MP camera system with 5× optical zoom. The most powerful iPhone ever made.
+      </p>
+      <div class="hero-price">
+        <span class="hero-price-from">Starting from</span>
+        <span class="hero-price-amount">$999</span>
+        <span class="hero-price-period">or $41.62/mo</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">
+          Shop Now
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#products" class="btn-ghost">Learn More</a>
+      </div>
+    </div>
+
+    <div class="hero-image-wrap">
+      <div class="hero-ring"></div>
+      <div class="hero-ring"></div>
+      <div class="hero-ring"></div>
+
+      <div class="hero-specs hero-specs-left">
+        <div class="spec-pill">A17 Pro Chip</div>
+        <div class="spec-pill">48MP Camera</div>
+      </div>
+
+      <img class="hero-phone" src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-naturaltitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692845702708" alt="iPhone 15 Pro"
+        onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 400%22><rect x=%2260%22 y=%2210%22 width=%2280%22 height=%22380%22 rx=%2220%22 fill=%22%23333%22/><rect x=%2268%22 y=%2228%22 width=%2264%22 height=%22324%22 rx=%2212%22 fill=%22%23111%22/><circle cx=%22100%22 cy=%22370%22 r=%228%22 fill=%22%23555%22/></svg>'">
+
+      <div class="hero-specs hero-specs-right">
+        <div class="spec-pill">5× Zoom</div>
+        <div class="spec-pill">Titanium</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">Free Shipping on All Orders</span>
+    <span class="marquee-item">1-Year Apple Warranty</span>
+    <span class="marquee-item">Easy 30-Day Returns</span>
+    <span class="marquee-item">Certified Genuine Products</span>
+    <span class="marquee-item">0% EMI Available</span>
+    <span class="marquee-item">Trade-In Your Old iPhone</span>
+    <span class="marquee-item">Free Shipping on All Orders</span>
+    <span class="marquee-item">1-Year Apple Warranty</span>
+    <span class="marquee-item">Easy 30-Day Returns</span>
+    <span class="marquee-item">Certified Genuine Products</span>
+    <span class="marquee-item">0% EMI Available</span>
+    <span class="marquee-item">Trade-In Your Old iPhone</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number">500<span>K+</span></div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4.9<span>★</span></div>
+      <div class="stat-label">Average Rating</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">24<span>h</span></div>
+      <div class="stat-label">Fast Delivery</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100<span>%</span></div>
+      <div class="stat-label">Authentic Products</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header">
+    <p class="section-eyebrow">Our Collection</p>
+    <h2 class="section-title">Featured iPhones</h2>
+    <p class="section-sub">The latest lineup — from the groundbreaking iPhone 15 Pro to the beloved classics.</p>
+  </div>
+
+  <div class="product-grid">
+
+    <!-- iPhone 15 Pro -->
+    <div class="product-card">
+      <div class="product-card-badge new">New</div>
+      <div class="product-card-image" style="background:linear-gradient(135deg,#f0ede8,#e8e2da);">
+        <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-naturaltitanium?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1692845702708" alt="iPhone 15 Pro"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 280%22><rect x=%2220%22 y=%225%22 width=%22100%22 height=%22270%22 rx=%2218%22 fill=%22%23c8bfb5%22/><rect x=%2228%22 y=%2218%22 width=%2284%22 height=%22234%22 rx=%2210%22 fill=%22%23e8e0d5%22/></svg>'">
+      </div>
+      <div class="product-card-body">
+        <p class="product-card-model">iPhone</p>
+        <h3 class="product-card-name">15 Pro</h3>
+        <p class="product-card-desc">A17 Pro chip · Titanium · 48MP · Action Button</p>
+        <div class="product-rating">
+          <div class="stars">
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="rating-count">4.9 (2,841)</span>
+        </div>
+        <div class="storage-options">
+          <button class="storage-chip active">128GB</button>
+          <button class="storage-chip">256GB</button>
+          <button class="storage-chip">512GB</button>
+          <button class="storage-chip">1TB</button>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-price">
+            <span class="product-price-amount">$999</span>
+          </div>
+          <button class="btn-cart" onclick="addToCart('iPhone 15 Pro')">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- iPhone 15 -->
+    <div class="product-card">
+      <div class="product-card-badge new">New</div>
+      <div class="product-card-image" style="background:linear-gradient(135deg,#e8f4fd,#d0eaf8);">
+        <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1693009278972" alt="iPhone 15"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 280%22><rect x=%2220%22 y=%225%22 width=%22100%22 height=%22270%22 rx=%2218%22 fill=%22%23a8d4f0%22/><rect x=%2228%22 y=%2218%22 width=%2284%22 height=%22234%22 rx=%2210%22 fill=%22%23c8e8f8%22/></svg>'">
+      </div>
+      <div class="product-card-body">
+        <p class="product-card-model">iPhone</p>
+        <h3 class="product-card-name">15</h3>
+        <p class="product-card-desc">A16 Bionic · Dynamic Island · 48MP · USB-C</p>
+        <div class="product-rating">
+          <div class="stars">
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.3"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="rating-count">4.7 (4,102)</span>
+        </div>
+        <div class="storage-options">
+          <button class="storage-chip active">128GB</button>
+          <button class="storage-chip">256GB</button>
+          <button class="storage-chip">512GB</button>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-price">
+            <span class="product-price-amount">$799</span>
+          </div>
+          <button class="btn-cart" onclick="addToCart('iPhone 15')">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- iPhone 14 Pro -->
+    <div class="product-card">
+      <div class="product-card-badge sale">Save $150</div>
+      <div class="product-card-image" style="background:linear-gradient(135deg,#f0f0f5,#e4e4ec);">
+        <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch-deeppurple?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1663703841896" alt="iPhone 14 Pro"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 280%22><rect x=%2220%22 y=%225%22 width=%22100%22 height=%22270%22 rx=%2218%22 fill=%22%23a09ab8%22/><rect x=%2228%22 y=%2218%22 width=%2284%22 height=%22234%22 rx=%2210%22 fill=%22%23c0bcd0%22/></svg>'">
+      </div>
+      <div class="product-card-body">
+        <p class="product-card-model">iPhone</p>
+        <h3 class="product-card-name">14 Pro</h3>
+        <p class="product-card-desc">A16 Bionic · Dynamic Island · 48MP camera</p>
+        <div class="product-rating">
+          <div class="stars">
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="rating-count">4.8 (6,230)</span>
+        </div>
+        <div class="storage-options">
+          <button class="storage-chip active">128GB</button>
+          <button class="storage-chip">256GB</button>
+          <button class="storage-chip">512GB</button>
+          <button class="storage-chip">1TB</button>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-price">
+            <span class="product-price-amount">$849</span>
+            <span class="product-price-old">$999</span>
+          </div>
+          <button class="btn-cart" onclick="addToCart('iPhone 14 Pro')">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- iPhone 14 -->
+    <div class="product-card">
+      <div class="product-card-badge sale">Save $100</div>
+      <div class="product-card-image" style="background:linear-gradient(135deg,#fff0e8,#ffe4d0);">
+        <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-finish-select-202209-6-1inch-starlight?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1660803972190" alt="iPhone 14"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 280%22><rect x=%2220%22 y=%225%22 width=%22100%22 height=%22270%22 rx=%2218%22 fill=%22%23e8d4c0%22/><rect x=%2228%22 y=%2218%22 width=%2284%22 height=%22234%22 rx=%2210%22 fill=%22%23f5e8d8%22/></svg>'">
+      </div>
+      <div class="product-card-body">
+        <p class="product-card-model">iPhone</p>
+        <h3 class="product-card-name">14</h3>
+        <p class="product-card-desc">A15 Bionic · Crash Detection · 12MP cameras</p>
+        <div class="product-rating">
+          <div class="stars">
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.3"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="rating-count">4.6 (8,450)</span>
+        </div>
+        <div class="storage-options">
+          <button class="storage-chip active">128GB</button>
+          <button class="storage-chip">256GB</button>
+          <button class="storage-chip">512GB</button>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-price">
+            <span class="product-price-amount">$699</span>
+            <span class="product-price-old">$799</span>
+          </div>
+          <button class="btn-cart" onclick="addToCart('iPhone 14')">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- iPhone 13 -->
+    <div class="product-card">
+      <div class="product-card-badge sale">Save $200</div>
+      <div class="product-card-image" style="background:linear-gradient(135deg,#e8f5e9,#c8e8cc);">
+        <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-finish-select-202207-6-1inch-green?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1657124190037" alt="iPhone 13"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 280%22><rect x=%2220%22 y=%225%22 width=%22100%22 height=%22270%22 rx=%2218%22 fill=%22%2390c095%22/><rect x=%2228%22 y=%2218%22 width=%2284%22 height=%22234%22 rx=%2210%22 fill=%22%23b8d8bc%22/></svg>'">
+      </div>
+      <div class="product-card-body">
+        <p class="product-card-model">iPhone</p>
+        <h3 class="product-card-name">13</h3>
+        <p class="product-card-desc">A15 Bionic · Super Retina XDR · Cinematic mode</p>
+        <div class="product-rating">
+          <div class="stars">
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.3"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="rating-count">4.5 (12,890)</span>
+        </div>
+        <div class="storage-options">
+          <button class="storage-chip active">128GB</button>
+          <button class="storage-chip">256GB</button>
+          <button class="storage-chip">512GB</button>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-price">
+            <span class="product-price-amount">$599</span>
+            <span class="product-price-old">$799</span>
+          </div>
+          <button class="btn-cart" onclick="addToCart('iPhone 13')">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- iPhone SE -->
+    <div class="product-card">
+      <div class="product-card-image" style="background:linear-gradient(135deg,#f5f5f7,#ebebf0);">
+        <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-se-finish-select-202203-midnight?wid=2560&hei=1440&fmt=p-jpg&qlt=80&.v=1645032162373" alt="iPhone SE"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 280%22><rect x=%2225%22 y=%225%22 width=%2290%22 height=%22270%22 rx=%2218%22 fill=%22%23222%22/><rect x=%2233%22 y=%2240%22 width=%2274%22 height=%22190%22 rx=%228%22 fill=%22%23111%22/><circle cx=%2270%22 cy=%22252%22 r=%2212%22 fill=%22%23333%22/></svg>'">
+      </div>
+      <div class="product-card-body">
+        <p class="product-card-model">iPhone</p>
+        <h3 class="product-card-name">SE (3rd Gen)</h3>
+        <p class="product-card-desc">A15 Bionic · 5G · Compact size · Affordable</p>
+        <div class="product-rating">
+          <div class="stars">
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.3"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="rating-count">4.4 (9,120)</span>
+        </div>
+        <div class="storage-options">
+          <button class="storage-chip active">64GB</button>
+          <button class="storage-chip">128GB</button>
+          <button class="storage-chip">256GB</button>
+        </div>
+        <div class="product-card-footer">
+          <div class="product-price">
+            <span class="product-price-amount">$429</span>
+          </div>
+          <button class="btn-cart" onclick="addToCart('iPhone SE')">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DEALS -->
+<section class="deals" id="deals">
+  <div class="section-header">
+    <p class="section-eyebrow">Limited Time</p>
+    <h2 class="section-title">Deals & Offers</h2>
+    <p class="section-sub">Don't miss out. These prices won't last forever.</p>
+  </div>
+
+  <div class="deals-grid" style="max-width:1200px;margin:0 auto;">
+
+    <div class="deal-card">
+      <div class="deal-card-main">
+        <div>
+          <span class="deal-discount">30% OFF</span>
+          <h3 class="deal-title">iPhone 14 Pro Max<br>Weekend Special</h3>
+          <p class="deal-desc">Upgrade to the best camera system in an iPhone. Limited stock available.</p>
+        </div>
+
+        <div class="deal-timer" id="timer">
+          <div class="timer-unit"><span class="timer-number" id="hours">08</span><span class="timer-label">Hours</span></div>
+          <div class="timer-unit"><span class="timer-number" id="mins">34</span><span class="timer-label">Mins</span></div>
+          <div class="timer-unit"><span class="timer-number" id="secs">12</span><span class="timer-label">Secs</span></div>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:20px;">
+            <span style="font-family:var(--font-display);font-size:36px;font-weight:700;color:white;">$849</span>
+            <span style="font-size:18px;color:rgba(255,255,255,0.4);text-decoration:line-through;">$1,199</span>
+          </div>
+          <button class="btn-primary" onclick="addToCart('iPhone 14 Pro Max')">Grab the Deal →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="deal-sm-columns">
+      <div class="deal-card">
+        <div class="deal-card-sm" style="background:linear-gradient(135deg,#0a2342 0%,#063d7c 100%);">
+          <div>
+            <span class="deal-discount" style="background:#0071e3;">Bundle Deal</span>
+            <h4 class="deal-title-sm">iPhone 15 + AirPods Pro</h4>
+            <p class="deal-desc" style="font-size:13px;">Save $129 when bought together</p>
+          </div>
+          <a href="#" class="deal-link">Shop bundle →</a>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-card-sm">
+          <div>
+            <span class="deal-discount" style="background:#34c759;">Trade-In</span>
+            <h4 class="deal-title-sm">Trade Your Old iPhone</h4>
+            <p class="deal-desc" style="font-size:13px;">Get up to $600 credit toward a new device</p>
+          </div>
+          <a href="#" class="deal-link">Check value →</a>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-card-sm">
+          <div>
+            <span class="deal-discount" style="background:#ff9500;">0% EMI</span>
+            <h4 class="deal-title-sm">No-Cost Finance</h4>
+            <p class="deal-desc" style="font-size:13px;">Pay in 24 monthly installments</p>
+          </div>
+          <a href="#" class="deal-link">Calculate EMI →</a>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-card-sm">
+          <div>
+            <span class="deal-discount">Student Offer</span>
+            <h4 class="deal-title-sm">Education Pricing</h4>
+            <p class="deal-desc" style="font-size:13px;">Extra $100 off with student ID</p>
+          </div>
+          <a href="#" class="deal-link">Verify eligibility →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header">
+    <p class="section-eyebrow">Social Proof</p>
+    <h2 class="section-title">What Customers Say</h2>
+    <p class="section-sub">Thousands of happy customers. Here's what they love.</p>
+  </div>
+
+  <div class="reviews-grid" style="max-width:1200px;margin:0 auto;">
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background:#0071e3;">SC</div>
+        <div>
+          <p class="reviewer-name">Sarah Chen</p>
+          <p class="reviewer-date">February 2024</p>
+        </div>
+      </div>
+      <div class="stars" style="margin-bottom:12px;">
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="review-text">The camera on the iPhone 15 Pro is absolutely stunning. The 5× zoom has completely changed how I take photos. The titanium build feels incredibly premium — totally worth every penny.</p>
+      <p class="review-product">Purchased: iPhone 15 Pro · Natural Titanium · 256GB</p>
+      <div class="review-verified">
+        <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Verified Purchase
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background:#5856d6;">MR</div>
+        <div>
+          <p class="reviewer-name">Marcus Rivera</p>
+          <p class="reviewer-date">January 2024</p>
+        </div>
+      </div>
+      <div class="stars" style="margin-bottom:12px;">
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="review-text">Fast delivery, genuine product, and the trade-in deal saved me a ton. The iPhone 14 Pro is still an incredible phone. Dynamic Island is genuinely useful — love it.</p>
+      <p class="review-product">Purchased: iPhone 14 Pro · Deep Purple · 128GB</p>
+      <div class="review-verified">
+        <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Verified Purchase
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background:#34c759;">AP</div>
+        <div>
+          <p class="reviewer-name">Aisha Patel</p>
+          <p class="reviewer-date">March 2024</p>
+        </div>
+      </div>
+      <div class="stars" style="margin-bottom:12px;">
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.3"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="review-text">Switched from Android and honestly blown away. The iPhone 15's camera is unreal, the UI is so smooth, and the USB-C finally makes it so convenient. Great price too with the student discount.</p>
+      <p class="review-product">Purchased: iPhone 15 · Blue · 256GB</p>
+      <div class="review-verified">
+        <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Verified Purchase
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="section-header">
+    <p class="section-eyebrow">Why Choose Us</p>
+    <h2 class="section-title">The iStore Promise</h2>
+    <p class="section-sub">Every purchase backed by our premium commitment to you.</p>
+  </div>
+
+  <div class="benefits-grid">
+
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+      </div>
+      <h3 class="benefit-title">Free Shipping</h3>
+      <p class="benefit-desc">Free express delivery on all orders. Same-day dispatch on orders before 2PM.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3 class="benefit-title">Secure Payments</h3>
+      <p class="benefit-desc">256-bit SSL encryption. Pay with card, Apple Pay, or interest-free finance.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3 class="benefit-title">Easy Returns</h3>
+      <p class="benefit-desc">Not happy? Return within 30 days for a full refund, no questions asked.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+      </div>
+      <h3 class="benefit-title">100% Authentic</h3>
+      <p class="benefit-desc">Every iPhone is sealed, genuine, and comes with full Apple warranty.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      </div>
+      <h3 class="benefit-title">24/7 Support</h3>
+      <p class="benefit-desc">Expert help around the clock via chat, phone, or email — whenever you need us.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      </div>
+      <h3 class="benefit-title">Trade-In Program</h3>
+      <p class="benefit-desc">Trade in your old iPhone and get instant credit toward your new device.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <div class="section-header" style="margin-bottom:0;">
+      <p class="section-eyebrow">Stay in the Loop</p>
+      <h2 class="section-title">Get Exclusive Deals</h2>
+      <p class="section-sub">Subscribe for early access to new iPhone launches, secret sales, and members-only offers.</p>
+    </div>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Enter your email address…" id="newsletterEmail">
+      <button class="newsletter-btn" onclick="handleNewsletter()">Subscribe</button>
+    </div>
+    <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:16px;">No spam, ever. Unsubscribe anytime. By subscribing you agree to our Privacy Policy.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">i<span>Store</span></a>
+      <p>The world's most premium destination for Apple iPhones. Genuine products, unbeatable prices, and service that matches the quality of the devices we sell.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Twitter">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+        </a>
+        <a href="#" class="social-link" title="Instagram">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-link" title="YouTube">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.41 19.1C5.12 19.56 12 19.56 12 19.56s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/></svg>
+        </a>
+        <a href="#" class="social-link" title="TikTok">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>iPhones</h4>
+      <ul class="footer-links">
+        <li><a href="#">iPhone 15 Pro</a></li>
+        <li><a href="#">iPhone 15</a></li>
+        <li><a href="#">iPhone 14 Pro</a></li>
+        <li><a href="#">iPhone 14</a></li>
+        <li><a href="#">iPhone 13</a></li>
+        <li><a href="#">iPhone SE</a></li>
+        <li><a href="#">Compare Models</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul class="footer-links">
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Returns & Refunds</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Trade-In Program</a></li>
+        <li><a href="#">Payment Options</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#">About iStore</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Affiliates</a></li>
+        <li><a href="#">Sustainability</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 iStore. All rights reserved. Not affiliated with Apple Inc.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Settings</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="color:#34c759;flex-shrink:0"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<script>
+  let cartCount = 0;
+
+  function addToCart(name) {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    showToast(name + ' added to cart!');
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  function handleNewsletter() {
+    const email = document.getElementById('newsletterEmail').value;
+    if (email && email.includes('@')) {
+      showToast('Subscribed! Welcome to iStore.');
+      document.getElementById('newsletterEmail').value = '';
+    } else {
+      showToast('Please enter a valid email.');
+    }
+  }
+
+  // Storage chip selection
+  document.querySelectorAll('.storage-options').forEach(container => {
+    container.querySelectorAll('.storage-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        container.querySelectorAll('.storage-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+  });
+
+  // Countdown timer
+  let totalSecs = 8 * 3600 + 34 * 60 + 12;
+  function updateTimer() {
+    if (totalSecs <= 0) return;
+    totalSecs--;
+    const h = Math.floor(totalSecs / 3600);
+    const m = Math.floor((totalSecs % 3600) / 60);
+    const s = totalSecs % 60;
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('mins').textContent = String(m).padStart(2, '0');
+    document.getElementById('secs').textContent = String(s).padStart(2, '0');
+  }
+  setInterval(updateTimer, 1000);
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .benefit-card, .review-card, .deal-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // Nav background on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(255,255,255,0.95)';
+    } else {
+      nav.style.background = 'rgba(255,255,255,0.85)';
+    }
+  });
+</script>
+</body>
+</html>
